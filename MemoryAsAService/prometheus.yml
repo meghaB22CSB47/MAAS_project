@@ -1,0 +1,28 @@
+# global:
+#   scrape_interval: 5s
+#   evaluation_interval: 5s
+
+# scrape_configs:
+#   - job_name: 'maas-backend'
+#     static_configs:
+#       - targets: ['localhost:4000']
+
+#   - job_name: 'maas-backend-tls'
+#     scheme: https
+#     tls_config:
+#       insecure_skip_verify: true
+#     static_configs:
+#       - targets: ['localhost:4000']
+#     # This job only activates when TLS mode is running
+#     # Comment out the http job above when using TLS
+
+
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'maas-backend'
+    static_configs:
+      - targets: ['localhost:4000']
+    metrics_path: '/metrics'

@@ -1,0 +1,19 @@
+# Rust
+target/
+**/target/
+
+# Go
+*.tar.gz
+
+# Prometheus
+prometheus/
+prometheus-*.tar.gz
+
+# Archives
+*.zip
+*.tar
+*.gz
+
+# Binaries
+*.exe
+*.out

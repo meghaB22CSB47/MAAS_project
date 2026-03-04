@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package maas;
+
+service MemoryService {
+  rpc Allocate (AllocateRequest) returns (AllocateResponse);
+  rpc Deallocate (DeallocateRequest) returns (DeallocateResponse);
+  rpc GetStats (StatsRequest) returns (StatsResponse);
+  rpc HealthCheck (HealthRequest) returns (HealthResponse);
+}
+
+message AllocateRequest {
+  uint64 size_bytes = 1;
+  string label = 2;
+}
+
+message AllocateResponse {
+  string id = 1;
+  uint64 size_bytes = 2;
+  string label = 3;
+  int64 timestamp = 4;
+}
+
+message DeallocateRequest {
+  string id = 1;
+}
+
+message DeallocateResponse {
+  string status = 1;
+  string id = 2;
+}
+
+message StatsRequest {}
+
+message StatsResponse {
+  uint64 active_allocations = 1;
+  uint64 total_allocated_bytes = 2;
+  repeated AllocationRecord allocations = 3;
+}
+
+message AllocationRecord {
+  string id = 1;
+  uint64 size_bytes = 2;
+  string label = 3;
+  int64 timestamp = 4;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string service = 2;
+  int64 timestamp = 3;
+}
